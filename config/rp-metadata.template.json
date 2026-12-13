@@ -1,0 +1,52 @@
+{
+  "entity_id_comment": "Replace with your RP entity identifier / client_id (HTTPS URL).",
+  "openid_relying_party": {
+    "redirect_uris": [
+      "https://YOUR_HOST/signin-oidc"
+    ],
+    "response_types": ["code"],
+    "grant_types": ["authorization_code"],
+    "token_endpoint_auth_method": "private_key_jwt",
+    "token_endpoint_auth_signing_alg": "ES384",
+    "application_type": "web",
+    "client_name#sv": "SverigeID .NET-exempel",
+    "client_name#en": "SverigeID .NET sample",
+    "client_name": "SverigeID .NET-exempel",
+    "client_uri": "https://YOUR_HOST/",
+    "contacts": ["ops@example.se"],
+    "logo_uri": "https://YOUR_HOST/logo.svg",
+    "jwks": {
+      "keys": [
+        {
+          "kty": "EC",
+          "crv": "P-384",
+          "kid": "rp-key-1",
+          "use": "sig",
+          "alg": "ES384",
+          "x": "REPLACE_WITH_PUBLIC_X",
+          "y": "REPLACE_WITH_PUBLIC_Y"
+        }
+      ]
+    },
+    "organization_name#sv": "Exempelorganisation",
+    "organization_name#en": "Example Organization",
+    "organization_name": "Exempelorganisation",
+    "organization_identifier": "urn:glue:iso6523:0007:0000000000",
+    "default_acr_values": [
+      "http://id.elegnamnden.se/loa/1.0/loa4"
+    ]
+  },
+  "authority_hints_sandbox": [
+    "https://fed.sandbox.swedenconnect.se/im-reg-sc"
+  ],
+  "authority_hints_local": [
+    "https://local.fed.swedenconnect.se:11040/im-reg-sc"
+  ],
+  "notes": [
+    "Sweden Connect requires client_name in Swedish and English, client_uri, contacts and logo_uri.",
+    "token_endpoint_auth_method MUST be private_key_jwt.",
+    "RSA keys, if used, should be >= 3072 bits.",
+    "SverigeID sandbox OP: https://op.sandbox.sverigeid.se — only acr LoA4 and ES384 ID token signing.",
+    "Either paste this metadata in the Sandbox portal (hosted entity configuration) or publish /.well-known/openid-federation yourself."
+  ]
+}

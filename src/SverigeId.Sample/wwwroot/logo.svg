@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="SverigeID .NET sample">
+  <rect width="96" height="96" rx="16" fill="#005EA5"/>
+  <path d="M18 48h60M48 18v60" stroke="#FECB00" stroke-width="12"/>
+  <circle cx="48" cy="48" r="22" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+</svg>

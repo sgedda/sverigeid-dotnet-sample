@@ -1,0 +1,27 @@
+{
+  "entity-identifier": "https://localhost:5001",
+  "virtual-entity-id": "https://local.fed.swedenconnect.se:11040/im-reg-sc/hosted/sverigeid-dotnet-sample",
+  "jwks": "hosted:sverigeid-dotnet-sample",
+  "metadata": {
+    "openid_relying_party": {
+      "organization_name#sv": "Exempelorganisation",
+      "organization_name#en": "Example Organization",
+      "organization_name": "Exempelorganisation",
+      "organization_identifier": "urn:glue:iso6523:0007:5560000000"
+    }
+  },
+  "policy": {
+    "id": "sverigeid-dotnet-sample",
+    "policy": {
+      "openid_relying_party": {
+        "display_name#sv": { "value": "SverigeID .NET lokal RP" },
+        "display_name#en": { "value": "SverigeID .NET local RP" },
+        "display_name": { "value": "SverigeID .NET lokal RP" },
+        "client_name#sv": { "value": "SverigeID .NET lokal RP" },
+        "client_name#en": { "value": "SverigeID .NET local RP" },
+        "client_name": { "value": "SverigeID .NET lokal RP" },
+        "logo_uri": { "value": "https://localhost:5001/logo.svg" }
+      }
+    }
+  }
+}

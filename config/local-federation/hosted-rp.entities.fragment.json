@@ -1,0 +1,37 @@
+{
+  "entity-identifier": "https://localhost:5001",
+  "virtual-entity-id": "https://local.fed.swedenconnect.se:11040/im-reg-sc/hosted/sverigeid-dotnet-sample",
+  "jwks": "hosted:sverigeid-dotnet-sample",
+  "authority-hints": [
+    "https://local.fed.swedenconnect.se:11040/im-reg-sc"
+  ],
+  "metadata": {
+    "openid_relying_party": {
+      "redirect_uris": [
+        "https://localhost:5001/signin-oidc"
+      ],
+      "response_types": ["code"],
+      "grant_types": ["authorization_code"],
+      "token_endpoint_auth_method": "private_key_jwt",
+      "token_endpoint_auth_signing_alg": "ES384",
+      "client_uri": "https://localhost:5001",
+      "contacts": ["ops@example.se"],
+      "logo_uri": "https://localhost:5001/logo.svg",
+      "client_name#sv": "SverigeID .NET lokal RP",
+      "client_name#en": "SverigeID .NET local RP",
+      "jwks": {
+        "keys": [
+          {
+            "kty": "EC",
+            "crv": "P-384",
+            "kid": "rp-key-1",
+            "use": "sig",
+            "alg": "ES384",
+            "x": "REPLACE_X",
+            "y": "REPLACE_Y"
+          }
+        ]
+      }
+    }
+  }
+}

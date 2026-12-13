@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] — SverigeID .NET-exempel</title>
+    <style>
+        :root {
+            --bg: #f4f7fb;
+            --ink: #0f1c2e;
+            --muted: #4a5b70;
+            --accent: #005ea5;
+            --accent-dark: #003d6b;
+            --card: #ffffff;
+            --line: #d5dee8;
+            --ok: #0b7a45;
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(1200px 500px at 10% -10%, #d8e8f8 0%, transparent 55%),
+                radial-gradient(900px 400px at 100% 0%, #e7f0e8 0%, transparent 50%),
+                var(--bg);
+            min-height: 100vh;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid var(--line);
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(6px);
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            text-decoration: none;
+            color: var(--ink);
+        }
+        .brand img { height: 36px; width: auto; }
+        nav a, .btn {
+            display: inline-block;
+            margin-left: 0.75rem;
+            padding: 0.55rem 1rem;
+            border-radius: 0.4rem;
+            text-decoration: none;
+            color: var(--accent-dark);
+            border: 1px solid var(--line);
+            background: #fff;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #fff;
+        }
+        .btn-primary:hover { background: var(--accent-dark); }
+        main {
+            max-width: 920px;
+            margin: 2rem auto;
+            padding: 0 1.25rem 3rem;
+        }
+        h1 { font-size: 1.85rem; margin: 0 0 0.5rem; }
+        p.lead { color: var(--muted); font-size: 1.05rem; line-height: 1.5; }
+        .panel {
+            margin-top: 1.5rem;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 0.75rem;
+            padding: 1.25rem 1.4rem;
+            box-shadow: 0 8px 24px rgba(15, 28, 46, 0.05);
+        }
+        table { width: 100%; border-collapse: collapse; }
+        th, td {
+            text-align: left;
+            padding: 0.65rem 0.4rem;
+            border-bottom: 1px solid var(--line);
+            vertical-align: top;
+            word-break: break-word;
+        }
+        th { width: 40%; color: var(--muted); font-weight: 600; }
+        .tag {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            background: #e7f6ee;
+            color: var(--ok);
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding: 1rem;
+        }
+        footer a { color: var(--accent-dark); }
+        code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.92em; }
+    </style>
+</head>
+<body>
+<header>
+    <a class="brand" href="/">
+        <img src="~/logo.svg" alt="" />
+        <span>SverigeID .NET-exempel</span>
+    </a>
+    <nav>
+        @if (User.Identity?.IsAuthenticated == true)
+        {
+            <a href="/Claims">Claims</a>
+            <a href="/logout">Logga ut</a>
+        }
+        else
+        {
+            <a class="btn btn-primary" href="/login">Logga in med SverigeID</a>
+        }
+    </nav>
+</header>
+<main>
+    @RenderBody()
+</main>
+<footer>
+    Companion till guiden
+    <a href="https://eidguide.dev/guider/sverigeid-sweden-connect-dotnet/">SverigeID via Sweden Connect: OIDC i .NET</a>
+</footer>
+</body>
+</html>

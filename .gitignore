@@ -1,0 +1,38 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+.vs/
+project.lock.json
+artifacts/
+
+## Secrets / keys
+keys/
+*.pem
+*.key
+*.p12
+*.pfx
+!src/SverigeId.Sample/wwwroot/**
+**/appsettings.*.local.json
+secrets.json
+
+## Local federation checkout
+.local/
+
+## OS / IDE
+.DS_Store
+.idea/
+*.swp
+
+## Test / coverage
+TestResults/
+coverage*/
+*.trx
+*.coverage
+*.coveragexml
+
+## Logs
+*.log

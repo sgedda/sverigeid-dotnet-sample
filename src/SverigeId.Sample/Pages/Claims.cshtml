@@ -1,0 +1,35 @@
+@page
+@model ClaimsModel
+@{
+    ViewData["Title"] = "Claims";
+}
+
+<h1>Validerade claims</h1>
+<p class="lead">
+    Claims från ID-token och signerad UserInfo efter lyckad LoA4-kontroll.
+</p>
+
+<div class="panel">
+    <p>
+        <span class="tag">acr = @Model.Acr</span>
+        @if (!string.IsNullOrEmpty(Model.NationalId))
+        {
+            <span class="tag">identitetsnummer = @Model.NationalId</span>
+        }
+    </p>
+
+    <table>
+        <thead>
+        <tr><th>Claim</th><th>Värde</th></tr>
+        </thead>
+        <tbody>
+        @foreach (var claim in Model.Claims)
+        {
+            <tr>
+                <th><code>@claim.Type</code></th>
+                <td>@claim.Value</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

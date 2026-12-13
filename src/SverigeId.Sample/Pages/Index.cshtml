@@ -1,0 +1,25 @@
+@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Start";
+}
+
+<h1>SverigeID via Sweden Connect</h1>
+<p class="lead">
+    Referensapplikation för ASP.NET Core som loggar in med SverigeID genom
+    Sweden Connect (OpenID Connect + OpenID Federation): PKCE S256,
+    <code>private_key_jwt</code>, signerad UserInfo och kontroll av LoA4.
+</p>
+
+<div class="panel">
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <p>Inloggad som <strong>@User.Identity?.Name</strong>.</p>
+        <p><a class="btn btn-primary" href="/Claims">Visa validerade claims</a></p>
+    }
+    else
+    {
+        <p>Du är inte inloggad.</p>
+        <p><a class="btn btn-primary" href="/login">Logga in med SverigeID</a></p>
+    }
+</div>

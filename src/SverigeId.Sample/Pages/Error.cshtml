@@ -1,0 +1,11 @@
+@page
+@model ErrorModel
+@{
+    ViewData["Title"] = "Fel";
+}
+
+<h1>Inloggningen misslyckades</h1>
+<p class="lead">@Model.Message</p>
+<div class="panel">
+    <a class="btn btn-primary" href="/">Till startsidan</a>
+</div>
